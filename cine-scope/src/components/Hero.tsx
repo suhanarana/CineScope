@@ -1,6 +1,6 @@
    function Hero() {
      return (
-       <section className="bg-linear-to-b from-slate-800 to-slate-900">
+       <section className="bg-gradient-to-bfrom-slate-800 to-slate-900">
          <div className="mx-auto max-w-5xl px-4 py-16 text-center">
            <h1 className="text-4xl font-bold text-white sm:text-5xl">
              Every movie, one search away
