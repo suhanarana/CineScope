@@ -2,7 +2,7 @@
      return (
         
        <nav className="sticky top-0 z-10 border-b border-slate-800 bg-slate-900/95">
-         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+         <div className="mx-auto flex items-center justify-between px-4 py-3">
            <span className="text-xl font-bold text-amber-400">CineScope</span>
            <div className="flex gap-4">
              <a className="text-slate-300 hover:text-white" href="/">Home</a>
