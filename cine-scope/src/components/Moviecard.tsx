@@ -34,10 +34,6 @@ function MovieCard({ movie }: { movie: MovieSummary }) {
           >
             {movie.Type}
           </span>
-
-          <span className="rounded bg-slate-700 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-slate-300">
-            {movie.Type}
-          </span>
         </div>
       </div>
     </Link>

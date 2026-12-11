@@ -5,7 +5,6 @@ import { searchMovies } from "../lib/omdb"
 
 import MovieCard from "../components/Moviecard.tsx"
 import SkeletonCard from "../components/SkeletonCard.tsx"
-import Navbar from "../components/Navbar"
 import Hero from "../components/Hero"
 import SearchBar from "../components/SearchBar"
 
@@ -94,7 +93,6 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-slate-900">
       <div className="max-w-5xl mx-auto px-5 lg:px-0">
-        <Navbar />
         <Hero />
         <SearchBar value={query} onChange={setQuery} onSubmit={setQuery} />
         <div className="mx-auto max-w-5xl px-4">
