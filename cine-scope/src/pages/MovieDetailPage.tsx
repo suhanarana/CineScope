@@ -41,9 +41,29 @@ function MovieDetailPage() {
     return (
       <div className="mx-auto max-w-5xl px-4 py-20 text-center">
         <p className="text-red-300">{error}</p>
-        <Link to="/" className="mt-4 inline-block text-amber-400 hover:underline">
-          Back to search
-        </Link>
+        <div className="mt-4 flex justify-center gap-3">
+          <button
+            onClick={() => {
+              setStatus("loading")
+              if (!imdbID) return
+              getMovieById(imdbID)
+                .then((data) => {
+                  setMovie(data)
+                  setStatus("success")
+                })
+                .catch(() => setStatus("error"))
+            }}
+            className="rounded-lg bg-amber-400 px-5 py-2 font-semibold text-slate-900 hover:bg-amber-300 focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none"
+          >
+            Try again
+          </button>
+          <Link
+            to="/"
+            className="rounded-lg border border-slate-700 px-5 py-2 text-slate-300 hover:border-slate-500 focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none"
+          >
+            Back to search
+          </Link>
+        </div>
       </div>
     )
   }
