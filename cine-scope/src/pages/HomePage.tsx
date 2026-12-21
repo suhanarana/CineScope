@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
+import debounce from "lodash.debounce"
 import { seedMovies } from "../data/seedMovies"
 import type { MovieSummary } from "../lib/omdb"
 import { searchMovies } from "../lib/omdb"
@@ -20,10 +21,23 @@ export default function HomePage() {
   const [error, setError] = useState("")
   const [isLoadingMore, setIsLoadingMore] = useState(false)
 
+  const debouncedSetQuery = useMemo(
+    () =>
+      debounce((nextValue: string) => {
+        setDebouncedQuery(nextValue)
+      }, 500),
+    []
+  )
+
   useEffect(() => {
-    const timer = setTimeout(() => setDebouncedQuery(query), 300)
-    return () => clearTimeout(timer)
-  }, [query])
+    debouncedSetQuery(query)
+  }, [query, debouncedSetQuery])
+
+  useEffect(() => {
+    return () => {
+      debouncedSetQuery.cancel()
+    }
+  }, [debouncedSetQuery])
 
   useEffect(() => {
     if (debouncedQuery.trim() === "") {
