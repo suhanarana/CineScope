@@ -1,9 +1,14 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
 import { getMovieById } from "../lib/omdb"
-import type { MovieDetail } from "../lib/omdb"
+import type { MovieDetail, MovieSummary } from "../lib/omdb"
 
-function MovieDetailPage() {
+interface MovieDetailPageProps {
+  isFavorite: (imdbID: string) => boolean
+  onToggleFavorite: (movie: MovieSummary) => void
+}
+
+function MovieDetailPage({ isFavorite, onToggleFavorite }: MovieDetailPageProps) {
   const { imdbID } = useParams()
   const [movie, setMovie] = useState<MovieDetail | null>(null)
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading")
@@ -77,6 +82,8 @@ function MovieDetailPage() {
     ["Awards", movie?.Awards],
   ].filter(([, value]) => value && value !== "N/A") as [string, string][]
 
+  const saved = movie ? isFavorite(movie.imdbID) : false
+
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <div className="grid gap-8 md:grid-cols-[240px_1fr]">
@@ -100,7 +107,32 @@ function MovieDetailPage() {
           )}
         </div>
         <div>
-          <h1 className="text-3xl font-bold text-white">{movie?.Title}</h1>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl font-bold text-white">{movie?.Title}</h1>
+            {movie && (
+              <button
+                type="button"
+                onClick={() =>
+                  onToggleFavorite({
+                    imdbID: movie.imdbID,
+                    Title: movie.Title,
+                    Year: movie.Year,
+                    Type: movie.Type,
+                    Poster: movie.Poster,
+                  })
+                }
+                aria-pressed={saved}
+                aria-label={
+                  saved
+                    ? `Remove ${movie.Title} from favorites`
+                    : `Add ${movie.Title} to favorites`
+                }
+                className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-sm font-medium text-white transition hover:border-amber-400 focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none"
+              >
+                {saved ? "❤️ Saved" : "🤍 Save"}
+              </button>
+            )}
+          </div>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <span className="rounded bg-slate-800 px-2 py-0.5 text-sm text-slate-300">
               {movie?.Year}

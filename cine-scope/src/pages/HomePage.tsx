@@ -11,7 +11,12 @@ import SearchBar from "../components/SearchBar"
 
 type Status = "idle" | "loading" | "success" | "error"
 
-export default function HomePage() {
+interface HomePageProps {
+  isFavorite: (imdbID: string) => boolean
+  onToggleFavorite: (movie: MovieSummary) => void
+}
+
+export default function HomePage({ isFavorite, onToggleFavorite }: HomePageProps) {
   const [query, setQuery] = useState("")
   const [debouncedQuery, setDebouncedQuery] = useState("")
   const [movies, setMovies] = useState<MovieSummary[]>([])
@@ -133,13 +138,13 @@ export default function HomePage() {
               </button>
             ))}
             <input
-              type="text"
-              value={yearInput}
-              onChange={(e) => setYearInput(e.target.value)}
-              placeholder="Year (e.g. 2008)"
+              type="date"
+              value={yearInput ? `${yearInput}-01-01` : ""}
+              onChange={(e) =>
+                setYearInput(e.target.value ? e.target.value.slice(0, 4) : "")
+              }
               aria-label="Filter by year"
-              maxLength={4}
-              className="w-36 rounded-full border border-slate-700 bg-slate-800 px-4 py-1.5 text-sm text-white placeholder-slate-500 outline-none focus:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="rounded-full border border-slate-700 bg-slate-800 px-4 py-1.5 text-sm text-white outline-none focus:border-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             />
           </div>
           {status === "success" && debouncedQuery.trim() !== "" && movies.length > 0 && (
@@ -155,7 +160,12 @@ export default function HomePage() {
               <h2 className="text-lg font-semibold text-white">Popular right now</h2>
               <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                 {seedMovies.map((m) => (
-                  <MovieCard key={m.imdbID} movie={m} />
+                  <MovieCard
+                    key={m.imdbID}
+                    movie={m}
+                    isFavorite={isFavorite(m.imdbID)}
+                    onToggleFavorite={onToggleFavorite}
+                  />
                 ))}
               </div>
             </>
@@ -178,7 +188,12 @@ export default function HomePage() {
           {status === "success" && movies.length > 0 && (
             <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
               {movies.map((m) => (
-                <MovieCard key={m.imdbID} movie={m} />
+                <MovieCard
+                  key={m.imdbID}
+                  movie={m}
+                  isFavorite={isFavorite(m.imdbID)}
+                  onToggleFavorite={onToggleFavorite}
+                />
               ))}
             </div>
           )}

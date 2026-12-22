@@ -1,6 +1,10 @@
 import { NavLink } from "react-router"
 
-function Navbar() {
+interface NavbarProps {
+  favoritesCount: number
+}
+
+function Navbar({ favoritesCount }: NavbarProps) {
   return (
     <div className="mx-auto max-w-5xl px-5 lg:px-0">
       <header className="flex items-center justify-between py-4">
@@ -23,7 +27,7 @@ function Navbar() {
               isActive ? "text-amber-400" : "text-slate-300 hover:text-white"
             }
           >
-            Favorites
+            Favorites{favoritesCount > 0 && ` (${favoritesCount})`}
           </NavLink>
         </nav>
 
