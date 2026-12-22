@@ -26,6 +26,7 @@ export interface MovieDetail extends MovieSummary {
   Country: string
   Awards: string
   imdbRating: string
+  Ratings: { Source: string; Value: string }[]
 }
 
 export function buildSearchUrl(

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
+import RatingBadge from "../components/RatingBadge"
+import { formatRuntime, releaseYear, shortSource } from "../lib/helpers"
 import { getMovieById } from "../lib/omdb"
 import type { MovieDetail, MovieSummary } from "../lib/omdb"
 
@@ -83,6 +85,7 @@ function MovieDetailPage({ isFavorite, onToggleFavorite }: MovieDetailPageProps)
   ].filter(([, value]) => value && value !== "N/A") as [string, string][]
 
   const saved = movie ? isFavorite(movie.imdbID) : false
+  const formattedRuntime = movie?.Runtime ? formatRuntime(movie.Runtime) : null
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
@@ -134,24 +137,25 @@ function MovieDetailPage({ isFavorite, onToggleFavorite }: MovieDetailPageProps)
             )}
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <span className="rounded bg-slate-800 px-2 py-0.5 text-sm text-slate-300">
-              {movie?.Year}
-            </span>
+            {movie?.Year && (
+              <span
+                className="rounded bg-slate-800 px-2 py-0.5 text-sm text-slate-300"
+                title={movie.Year}
+              >
+                {releaseYear(movie.Year)}
+              </span>
+            )}
             {movie?.Rated !== "N/A" && (
               <span className="rounded border border-slate-700 px-2 py-0.5 text-sm text-slate-300">
                 {movie?.Rated}
               </span>
             )}
-            {movie?.Runtime !== "N/A" && (
+            {formattedRuntime && (
               <span className="rounded bg-slate-800 px-2 py-0.5 text-sm text-slate-300">
-                {movie?.Runtime}
+                {formattedRuntime}
               </span>
             )}
-            {movie?.imdbRating && movie.imdbRating !== "N/A" && (
-              <span className="rounded bg-amber-400/10 px-2 py-0.5 text-sm font-semibold text-amber-400">
-                ★ {movie.imdbRating}
-              </span>
-            )}
+            {movie?.imdbRating && <RatingBadge rating={movie.imdbRating} />}
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             {movie?.Genre !== "N/A" &&
@@ -164,6 +168,18 @@ function MovieDetailPage({ isFavorite, onToggleFavorite }: MovieDetailPageProps)
                 </span>
               ))}
           </div>
+          {movie?.Ratings?.length ? (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {movie.Ratings.map((r) => (
+                <span
+                  key={r.Source}
+                  className="rounded bg-slate-800/70 px-2.5 py-1 text-xs text-slate-300"
+                >
+                  {shortSource(r.Source)}: <span className="font-semibold text-white">{r.Value}</span>
+                </span>
+              ))}
+            </div>
+          ) : null}
           <p className="mt-6 max-w-3xl leading-relaxed text-slate-300">{movie?.Plot}</p>
           <dl className="mt-8 max-w-3xl space-y-2 text-sm">
             {infoRows.map(([label, value]) => (
