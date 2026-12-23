@@ -169,26 +169,32 @@ function MovieDetailPage({ isFavorite, onToggleFavorite }: MovieDetailPageProps)
               ))}
           </div>
           {movie?.Ratings?.length ? (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {movie.Ratings.map((r) => (
-                <span
-                  key={r.Source}
-                  className="rounded bg-slate-800/70 px-2.5 py-1 text-xs text-slate-300"
-                >
-                  {shortSource(r.Source)}: <span className="font-semibold text-white">{r.Value}</span>
-                </span>
-              ))}
+            <div className="mt-4">
+              <h2 className="text-sm font-semibold text-white">Ratings</h2>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {movie.Ratings.map((r) => (
+                  <span
+                    key={r.Source}
+                    className="rounded bg-slate-800/70 px-2.5 py-1 text-xs text-slate-300"
+                  >
+                    {shortSource(r.Source)}: <span className="font-semibold text-white">{r.Value}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           ) : null}
           <p className="mt-6 max-w-3xl leading-relaxed text-slate-300">{movie?.Plot}</p>
-          <dl className="mt-8 max-w-3xl space-y-2 text-sm">
-            {infoRows.map(([label, value]) => (
-              <div key={label} className="flex gap-3 border-b border-slate-800 pb-2">
-                <dt className="w-24 shrink-0 text-slate-500">{label}</dt>
-                <dd className="text-slate-300">{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-8 max-w-3xl">
+            <h2 className="text-sm font-semibold text-white">Details</h2>
+            <dl className="mt-2 space-y-2 text-sm">
+              {infoRows.map(([label, value]) => (
+                <div key={label} className="flex gap-3 border-b border-slate-800 pb-2">
+                  <dt className="w-24 shrink-0 text-slate-400">{label}</dt>
+                  <dd className="text-slate-300">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </div>

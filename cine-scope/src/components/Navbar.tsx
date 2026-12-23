@@ -6,17 +6,19 @@ interface NavbarProps {
 
 function Navbar({ favoritesCount }: NavbarProps) {
   return (
-    <div className="mx-auto max-w-5xl px-5 lg:px-0">
-      <header className="flex items-center justify-between py-4">
-        <NavLink to="/" className="text-lg font-bold text-amber-400">
+    <div className="mx-auto w-full max-w-5xl px-5 lg:px-0">
+      <header className="flex w-full flex-wrap items-center justify-between gap-2 py-4">
+        <NavLink to="/" className="shrink-0 text-lg font-bold text-amber-400">
           CineScope
         </NavLink>
 
-        <nav className="flex items-center gap-6">
+        <nav className="flex flex-wrap items-center gap-4 sm:gap-6">
           <NavLink
             to="/"
             className={({ isActive }) =>
-              isActive ? "text-amber-400" : "text-slate-300 hover:text-white"
+              isActive
+                ? "whitespace-nowrap text-amber-400"
+                : "whitespace-nowrap text-slate-300 hover:text-white"
             }
           >
             Home
@@ -24,14 +26,16 @@ function Navbar({ favoritesCount }: NavbarProps) {
           <NavLink
             to="/favorites"
             className={({ isActive }) =>
-              isActive ? "text-amber-400" : "text-slate-300 hover:text-white"
+              isActive
+                ? "whitespace-nowrap text-amber-400"
+                : "whitespace-nowrap text-slate-300 hover:text-white"
             }
           >
             Favorites{favoritesCount > 0 && ` (${favoritesCount})`}
           </NavLink>
         </nav>
 
-        <span className="rounded-full border border-slate-700 bg-slate-800/60 px-3.5 py-1 text-xs text-slate-300">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-slate-700 bg-slate-800/60 px-3.5 py-1 text-xs text-slate-300">
           powered by OMDB
         </span>
       </header>

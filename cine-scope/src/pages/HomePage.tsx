@@ -221,7 +221,7 @@ export default function HomePage({ isFavorite, onToggleFavorite }: HomePageProps
               >
                 {isLoadingMore ? "Loading..." : "Load More"}
               </button>
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-slate-400">
                 Showing {movies.length} of about {total} results
               </p>
             </div>
